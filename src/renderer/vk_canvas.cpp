@@ -140,7 +140,7 @@ namespace zidian {
             glm::mat4 T2 = glm::translate(glm::mat4(1.0f), glm::vec3(rotateCenter,0.0f));
             matrix = T2 * R * T1 * matrix;
         }
-        drawImage(image, srcRect , dstRect, color, matrix, FLIP_NONE_BIT);
+        drawImage(image, srcRect , dstRect, color, matrix, flipBits);
     }
 
     void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, const glm::mat4 &matrix
