@@ -2,7 +2,8 @@
 - [x] 纹理渲染添加spriteSheet 方便批量的纹理绘制 
 - [x] 基础图元绘制贝塞尔曲线 
 - [x] 各条渲染管线transform matrix加入 
-- [ ] 纹理渲染flip功能
+- [ ] 纹理渲染flip功能  
+- [ ] Path路径系统设计
 - [ ] 裁剪API设计及实现
 - [ ] SDF渲染管线的引入 
 - [ ] 文字Render 
@@ -32,6 +33,10 @@
 ### canvas状态更新方案
 修改顶点属性 新增transformIndex  新增SSBO 存储变换矩阵 创建多条pipeline共用的 global descriptorSet
 
+### Path系统设计
+1. Path的构建
+2. Path的绘制
+
 ### 学习使用抓帧工具 RenderDoc
 
 ### 学习使用GPU性能分析工具 GPU Profile
@@ -57,6 +62,8 @@ if(IS_DEBUG){
     nameInfo.pObjectName = "Zidian_Global_LogicDevice";
     vkSetDebugUtilsObjectNameEXT(device, &nameInfo);
 }
+
+
 
 
 
