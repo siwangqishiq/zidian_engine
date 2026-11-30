@@ -14,6 +14,11 @@ namespace zidian{
         uint32_t matrixIndex = UINT32_MAX;
         // float alpha = 1.0f;
     };
+
+
+    const uint8_t FLIP_NONE_BIT = 0x00;
+    const uint8_t FLIP_VERTICAL_BIT = 0x01;
+    const uint8_t FLIP_HORIZONTAL_BIT = 0x02;
     
     class ICanvas{
     public:
@@ -39,10 +44,30 @@ namespace zidian{
         // ======================== image =================================
 
         //
-        virtual void drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect) = 0;
-        virtual void drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color) = 0;
-        virtual void drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, glm::vec2 rotateCenter, float rotateDegree) = 0;
-        virtual void drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, const glm::mat4 &matrix) = 0;
+        virtual void drawImage(std::shared_ptr<Image> image, 
+            Rect srcRect, 
+            Rect dstRect, 
+            uint8_t flipBits = FLIP_NONE_BIT) = 0;
+
+        virtual void drawImage(std::shared_ptr<Image> image, 
+            Rect srcRect, 
+            Rect dstRect, 
+            const glm::vec4 color, 
+            uint8_t flipBits = FLIP_NONE_BIT) = 0;
+
+        virtual void drawImage(std::shared_ptr<Image> image, 
+            Rect srcRect, 
+            Rect dstRect, 
+            const glm::vec4 color, 
+            glm::vec2 rotateCenter, 
+            float rotateDegree,
+            uint8_t flipBits = FLIP_NONE_BIT) = 0;
+
+        virtual void drawImage(std::shared_ptr<Image> image, 
+            Rect srcRect, Rect dstRect, 
+            const glm::vec4 color, 
+            const glm::mat4 &matrix, 
+            uint8_t flipBits = FLIP_NONE_BIT) = 0;
 
         // custom shader 
         virtual void drawCustomShader(CustomShaderPipelineId pid, float left, float top, float width, float height) = 0;

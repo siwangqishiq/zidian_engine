@@ -59,12 +59,17 @@ namespace zidian{
         // float uvRight = (spriteData.srcRect.right()) / static_cast<float>(spriteData.image->width);
         // float uvBottom = (spriteData.srcRect.bottom()) / static_cast<float>(spriteData.image->height);
 
-        auto uvCoords = spriteData.image->getUvCoords(spriteData.srcRect.left, spriteData.srcRect.top, 
-                            spriteData.srcRect.right() , spriteData.srcRect.bottom());
+        const uint8_t flipBits = spriteData.flipBits;
+        const bool flipHorizontal = (flipBits & FLIP_HORIZONTAL_BIT);
+        const bool flipVertical = (flipBits & FLIP_VERTICAL_BIT);
 
-        // Log::blue("debug", "uv %f,%f   %f,%f   %f,%f   %f,%f", 
-        //     uvCoords[0], uvCoords[1], uvCoords[2] , uvCoords[3],
-        //     uvCoords[4], uvCoords[5] , uvCoords[6] , uvCoords[7]);
+        const std::array<float, 8> uvCoords = spriteData.image->getUvCoords(
+                            spriteData.srcRect.left, 
+                            spriteData.srcRect.top, 
+                            spriteData.srcRect.right() , 
+                            spriteData.srcRect.bottom(), 
+                            flipVertical , 
+                            flipHorizontal);
 
         SpriteVertex vertex[4];
         // 0 1 2

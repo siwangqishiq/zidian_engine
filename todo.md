@@ -3,6 +3,7 @@
 - [x] 基础图元绘制贝塞尔曲线 
 - [x] 各条渲染管线transform matrix加入 
 - [ ] 纹理渲染flip功能
+- [ ] 裁剪API设计及实现
 - [ ] SDF渲染管线的引入 
 - [ ] 文字Render 
 - [ ] 演示Demo开发 flapbird pingpong (可选)

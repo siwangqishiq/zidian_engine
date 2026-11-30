@@ -138,16 +138,26 @@ namespace zidian {
     }
 
     std::array<float, 8> Image::getUvCoords(float offsetLeft,float offsetTop,float offsetRight, float offsetBottom){
+        return getUvCoords(offsetLeft , offsetTop , offsetRight , offsetBottom , false, false);
+    }
+
+    std::array<float, 8> Image::getUvCoords(
+            float offsetLeft,
+            float offsetTop,
+            float offsetRight, 
+            float offsetBottom,
+            bool flipVert,
+            bool flipHori) {
         std::array<float, 8> uvCoords;
-        const float uvleft = (static_cast<float>(offsetX) + offsetLeft)/getResImageWidth();
+        const float uvLeft = (static_cast<float>(offsetX) + offsetLeft)/getResImageWidth();
         const float uvTop = (static_cast<float>(offsetY) + offsetTop)/getResImageHeight();
         const float uvRight = (static_cast<float>(offsetX) + offsetRight)/getResImageWidth();
         const float uvBottom = (static_cast<float>(offsetY) + offsetBottom)/getResImageHeight();
 
-        uvCoords[0] = uvleft;
+        uvCoords[0] = uvLeft;
         uvCoords[1] = uvTop;
 
-        uvCoords[2] = uvleft;
+        uvCoords[2] = uvLeft;
         uvCoords[3] = uvBottom;
 
         uvCoords[4] = uvRight;
@@ -155,6 +165,20 @@ namespace zidian {
 
         uvCoords[6] = uvRight;
         uvCoords[7] = uvTop;
+
+        if(flipVert){
+            uvCoords[1] = uvBottom;
+            uvCoords[3] = uvTop;
+            uvCoords[5] = uvTop;
+            uvCoords[7] = uvBottom;
+        }
+
+        if(flipHori){
+            uvCoords[0] = uvRight;
+            uvCoords[2] = uvRight;
+            uvCoords[4] = uvLeft;
+            uvCoords[6] = uvLeft;
+        }
         
         return uvCoords;
     }

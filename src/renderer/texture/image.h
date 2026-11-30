@@ -65,6 +65,16 @@ namespace zidian {
 
         std::array<float, 8> getUvCoords(float offsetLeft,float offsetTop,float offsetRight, float offsetBottom);
 
+        std::array<float, 8> getUvCoords
+        (
+            float offsetLeft,
+            float offsetTop,
+            float offsetRight, 
+            float offsetBottom,
+            bool flipVert,
+            bool flipHori
+        );
+
         std::array<float, 8> getUvCoords();
 
         float getResImageWidth() const;

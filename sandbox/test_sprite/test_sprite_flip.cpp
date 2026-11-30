@@ -21,7 +21,8 @@ public:
 
         zidian::Rect splashSrcRect = splashImage->getImageRect();
         zidian::Rect splashDstRect{0.0f, 0.0f, static_cast<float>(canvas->getWidth()),  static_cast<float>(canvas->getHeight())};
-        canvas->drawImage(splashImage, splashSrcRect, splashDstRect);
+        canvas->drawImage(splashImage, splashSrcRect, splashDstRect, zidian::FLIP_HORIZONTAL_BIT | zidian::FLIP_VERTICAL_BIT);
+        canvas->drawImage(splashImage, splashSrcRect, splashDstRect, zidian::FLIP_VERTICAL_BIT);
 
         zidian::Rect srcRect = image1->getImageRect();
         zidian::Rect dstRect{0.0f, 0.0f, srcRect.width / 2.0f, srcRect.height / 2.0f};

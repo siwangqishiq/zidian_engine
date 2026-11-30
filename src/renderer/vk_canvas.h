@@ -20,11 +20,32 @@ namespace zidian {
         virtual void drawLine(glm::vec2 start, glm::vec2 end,float lineWidth, const glm::vec4 color) override;
         virtual void drawBezier2(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, float lineWidth, const glm::vec4 color) override;
         virtual void drawBezier3(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, glm::vec2 p3, float lineWidth, const glm::vec4 color) override;
+        
+        virtual void drawImage(std::shared_ptr<Image> image, 
+            Rect srcRect, 
+            Rect dstRect,
+            uint8_t flipBits = FLIP_NONE_BIT) override;
 
-        virtual void drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect) override;
-        virtual void drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color) override;
-        virtual void drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, glm::vec2 rotateCenter, float rotateDegree) override;
-        virtual void drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, const glm::mat4 &matrix) override;
+        virtual void drawImage(std::shared_ptr<Image> image, 
+            Rect srcRect, 
+            Rect dstRect, 
+            const glm::vec4 color,
+            uint8_t flipBits = FLIP_NONE_BIT) override;
+
+        virtual void drawImage(std::shared_ptr<Image> image, 
+            Rect srcRect, 
+            Rect dstRect, 
+            const glm::vec4 color, 
+            glm::vec2 rotateCenter, 
+            float rotateDegree,
+            uint8_t flipBits = FLIP_NONE_BIT) override;
+
+        virtual void drawImage(std::shared_ptr<Image> image, 
+            Rect srcRect, 
+            Rect dstRect, 
+            const glm::vec4 color, 
+            const glm::mat4 &matrix, 
+            uint8_t flipBits = FLIP_NONE_BIT) override;
 
         virtual void drawSimpleRect(float left, float top, float width, float height, const glm::vec4 color) override;
         virtual void drawSimpleTriangle(glm::vec2 p1, glm::vec2 p2, glm::vec2 p3, const glm::vec4 color) override;

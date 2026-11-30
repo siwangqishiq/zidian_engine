@@ -17,6 +17,7 @@ namespace zidian{
         std::shared_ptr<Image> image;
 
         uint32_t transformMatrixIndex;
+        uint8_t flipBits;
     };
 
     struct SpriteVertex{

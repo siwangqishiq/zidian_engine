@@ -123,15 +123,15 @@ namespace zidian {
         ctx.renderQueue->addCmd(cmd);
     }
 
-    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect){
-        drawImage(image, srcRect , dstRect, glm::vec4(1.0f , 1.0f , 1.0f , 1.0f));
+    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, uint8_t flipBits){
+        drawImage(image, srcRect , dstRect, glm::vec4(1.0f , 1.0f , 1.0f , 1.0f), flipBits);
     }
 
-    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color){
-       drawImage(image, srcRect , dstRect, color, glm::mat4(1.0f));
+    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, uint8_t flipBits){
+       drawImage(image, srcRect , dstRect, color, glm::mat4(1.0f), flipBits);
     }
 
-    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, glm::vec2 rotateCenter, float rotateDegree) {
+    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, glm::vec2 rotateCenter, float rotateDegree, uint8_t flipBits) {
         glm::mat4 matrix(1.0f);
         if (rotateDegree != 0.0f){
             float radian = -glm::radians(rotateDegree);
@@ -140,10 +140,11 @@ namespace zidian {
             glm::mat4 T2 = glm::translate(glm::mat4(1.0f), glm::vec3(rotateCenter,0.0f));
             matrix = T2 * R * T1 * matrix;
         }
-        drawImage(image, srcRect , dstRect, color, matrix);
+        drawImage(image, srcRect , dstRect, color, matrix, FLIP_NONE_BIT);
     }
 
-    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, const glm::mat4 &matrix) {
+    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, const glm::mat4 &matrix
+            ,uint8_t flipBits) {
         Cmd cmd;
         cmd.type = CmdType::DrawSprite;
 
@@ -154,6 +155,7 @@ namespace zidian {
         data.matrix = matrix;
         data.color = color;
         data.transformMatrixIndex = getMatrixIndex();
+        data.flipBits = flipBits;
 
         cmd.data = data;
         

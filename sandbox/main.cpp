@@ -27,6 +27,7 @@ extern void TestCanvasTransformSimpleDrawCase();
 extern void TestCanvasTransformSimpleCircleCase();
 extern void TestCanvasTransformSimpleTriangleCase();
 extern void TestCanvasTransformCustomShaderCase();
+extern void TestCanvasTransformTriangles2Case();
 
 int main() {
     // TestLogs();
@@ -63,6 +64,7 @@ int main() {
     // TestCanvasTransformSimpleCircleCase();
     // TestCanvasTransformSimpleTriangleCase();
     // TestCanvasTransformCustomShaderCase();
+    // TestCanvasTransformTriangles2Case();
     
     return 0;
 }//end main
