@@ -128,28 +128,29 @@ target_include_directories(vulkan INTERFACE
 
 # add_compile_options(-Wno-deprecated-declarations)
 
-function(ignore_warning_msvc)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd5045)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4267) 
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4464)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4819)  
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4996) 
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4244)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4099)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4834)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4464)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4514)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4820)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4100)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4365)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4625)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4626)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd5026)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd5027)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4774)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd5204)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4355)
-    target_compile_options(${PROJECT_NAME} PRIVATE /wd4018)
+function(ignore_warning_msvc TARGET)
+    target_compile_options(${TARGET} PRIVATE
+        /wd5045
+        /wd4267
+        /wd4464
+        /wd4819
+        /wd4996
+        /wd4244
+        /wd4099
+        /wd4834
+        /wd4514
+        /wd4820
+        /wd4100
+        /wd4365
+        /wd4625
+        /wd4626
+        /wd5026
+        /wd5027
+        /wd4774
+        /wd5204
+        /wd4355
+        /wd4018
+    )
 endfunction()
 
 add_executable(${PROJECT_NAME} 
@@ -158,10 +159,12 @@ add_executable(${PROJECT_NAME}
 )
 
 if (MSVC)
-    set_target_properties(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
+    # set_target_properties(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
     ignore_warning_msvc()
 else()
-    set_target_properties(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "-Wno-deprecated-declarations")
+    set_target_properties(${PROJECT_NAME} PROPERTIES
+        COMPILE_FLAGS "-Wno-deprecated-declarations"
+    )
 endif()
 
 target_link_libraries(${PROJECT_NAME} 
@@ -184,32 +187,94 @@ target_include_directories(${PROJECT_NAME}
 add_dependencies(${PROJECT_NAME} Shaders)
 
 
-# 导出include目录
-# file(GLOB_RECURSE ZIDIAN_HEADERS CONFIGURE_DEPENDS
-#     "${CMAKE_SOURCE_DIR}/src/*.h"
-# )
+# =========================
+# Optional Export Headers
+# cmake -S . -B build_msvc -DEXPORT_ZIDIAN_HEADERS=ON
+# cmake --build build_msvc --config Release
+# =========================
 
-# set(EXPORT_INCLUDE_DIR "${CMAKE_BINARY_DIR}/include")
+option(EXPORT_ZIDIAN_HEADERS
+    "Export ZidianRenderer public headers"
+    OFF
+)
 
-# add_custom_target(ExportHeaders ALL)
+if(EXPORT_ZIDIAN_HEADERS)
 
-# foreach(HEADER ${ZIDIAN_HEADERS})
-#     file(RELATIVE_PATH REL_PATH
-#         "${CMAKE_SOURCE_DIR}/src"
-#         "${HEADER}"
-#     )
+    file(GLOB_RECURSE ZIDIAN_HEADERS CONFIGURE_DEPENDS
+        "${CMAKE_SOURCE_DIR}/src/*.h"
+    )
 
-#     get_filename_component(REL_DIR
-#         "${REL_PATH}"
-#         DIRECTORY
-#     )
+    set(EXPORT_INCLUDE_DIR "${CMAKE_BINARY_DIR}/include")
 
-#     add_custom_command(TARGET ExportHeaders POST_BUILD
-#         COMMAND ${CMAKE_COMMAND} -E make_directory
-#             "${EXPORT_INCLUDE_DIR}/${REL_DIR}"
+    add_custom_target(ExportHeaders ALL)
 
-#         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-#             "${HEADER}"
-#             "${EXPORT_INCLUDE_DIR}/${REL_PATH}"
-#     )
-# endforeach()
+    foreach(HEADER ${ZIDIAN_HEADERS})
+
+        file(RELATIVE_PATH REL_PATH
+            "${CMAKE_SOURCE_DIR}/src"
+            "${HEADER}"
+        )
+
+        get_filename_component(REL_DIR
+            "${REL_PATH}"
+            DIRECTORY
+        )
+
+        add_custom_command(TARGET ExportHeaders POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory
+                "${EXPORT_INCLUDE_DIR}/${REL_DIR}"
+
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${HEADER}"
+                "${EXPORT_INCLUDE_DIR}/${REL_PATH}"
+        )
+
+    endforeach()
+
+endif()
+
+# =========================
+# Optional ZidianRenderer DLL
+# cmake -S . -B build_msvc -DBUILD_ZIDIAN_DLL=ON
+# cmake --build build_msvc --config Release
+# =========================
+option(BUILD_ZIDIAN_DLL
+    "Build ZidianRenderer shared library"
+    OFF
+)
+
+if(BUILD_ZIDIAN_DLL)
+    set(ZidianRenderer zidian)
+    add_library(${ZidianRenderer} SHARED
+        ${ZIDIAN_SRCS}
+    )
+
+    target_include_directories(${ZidianRenderer}
+        PUBLIC
+            ${CMAKE_CURRENT_SOURCE_DIR}/include
+        PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/src
+            ${FREETYPE_INCLUDE_DIRS}
+    )
+
+    target_link_libraries(${ZidianRenderer}
+        PRIVATE
+            glfw3
+            vulkan
+            ${FREETYPE_LIBRARY}
+    )
+
+    add_dependencies(${ZidianRenderer} Shaders)
+
+    if(MSVC)
+        ignore_warning_msvc(${ZidianRenderer})
+
+        set_target_properties(${ZidianRenderer} PROPERTIES
+            WINDOWS_EXPORT_ALL_SYMBOLS ON
+        )
+    else()
+        target_compile_options(${ZidianRenderer} PRIVATE
+            -Wno-deprecated-declarations
+        )
+    endif()
+endif()
