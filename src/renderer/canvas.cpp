@@ -51,20 +51,28 @@ namespace zidian{
         translate(-px, -py);
     }
 
-    void ICanvas::rotate(float degrees){
+    void ICanvas::rotate(float radAngle){
         state_.matrix = glm::rotate(
             state_.matrix,
-            glm::radians(degrees),
+            radAngle,
             glm::vec3(0.0f, 0.0f, 1.0f)
         );
 
         state_.matrixIndex = UINT32_MAX;
     }
 
-    void ICanvas::rotate(float degrees,float px,float py){
+    void ICanvas::rotate(float radAngle,float px,float py){
         translate(px,py);
-        rotate(degrees);
+        rotate(radAngle);
         translate(-px,-py);
+    }
+
+    void ICanvas::rotateWithDegree(float degreeAngle){
+       rotate(glm::radians(degreeAngle));
+    }
+
+    void ICanvas::rotateWithDegree(float degreeAngle,float px,float py){
+        rotate(glm::radians(degreeAngle), px, py);
     }
 
     void ICanvas::concat(const glm::mat4& matrix){

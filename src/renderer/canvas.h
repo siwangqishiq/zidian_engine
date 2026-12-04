@@ -88,8 +88,11 @@ namespace zidian{
         void scale(float sx,float sy,float px,float py);
 
         // 旋转变换
-        void rotate(float degrees);
-        void rotate(float degrees,float px,float py);
+        void rotateWithDegree(float degrees);
+        void rotateWithDegree(float degrees,float px,float py);
+
+        void rotate(float radAngle);
+        void rotate(float radAngle,float px,float py);
 
         void concat(const glm::mat4& matrix);
         void setMatrix(const glm::mat4& matrix);

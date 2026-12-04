@@ -5,7 +5,7 @@ public:
     std::shared_ptr<zidian::Image> splashImage;
     std::shared_ptr<zidian::Image> image1;
 
-    // float angleDegree = 0.0f;
+    float angleDegree = 0.0f;
 
     virtual void onInit() override{
         zidian::Log::brown("game", "TestSpriteFlip init");
@@ -25,7 +25,15 @@ public:
 
         zidian::Rect srcRect = image1->getImageRect();
         zidian::Rect dstRect{0.0f, 0.0f, 300.0f, 300.0f};
+
+        canvas->save();
+        auto c = dstRect.center();
+        // canvas->rotateWithDegree(angleDegree, c[0], c[1]);
+        canvas->rotate(angleDegree, c[0], c[1]);
         canvas->drawImage(image1, srcRect, dstRect, zidian::FLIP_VERTICAL_BIT | zidian::FLIP_HORIZONTAL_BIT);
+        // angleDegree += 1.0f;
+        
+        canvas->restore();
     }
 
     virtual void onDispose() override {
