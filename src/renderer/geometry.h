@@ -63,6 +63,14 @@ namespace zidian{
             int depth = 0
         );
 
+        std::vector<glm::vec2> genArcPoints(
+            glm::vec2 center,
+            float radius,
+            float beginAngleRad,
+            float endAngleRad,
+            float lineWidth
+        );
+
     private:
         void splitBezier3(const Bezier3& curve, Bezier3& left,Bezier3& right);
 

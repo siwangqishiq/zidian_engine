@@ -338,4 +338,73 @@ namespace zidian {
         flattenBezier2(curve,0.5f,points);
         return points;
     }
+
+    std::vector<glm::vec2> Geometry::genArcPoints(
+            glm::vec2 center,
+            float radius,
+            float beginAngleRad,
+            float endAngleRad,
+            float lineWidth
+        ) {
+
+        std::vector<glm::vec2> points;
+        if (radius <= 0.0f || lineWidth <= 0.0f) {
+            return points;
+        }
+
+        constexpr float MAX_SEGMENT_ANGLE = glm::radians(5.0f);
+
+        float angleRange = endAngleRad - beginAngleRad;
+
+        if (std::abs(angleRange) < 1e-6f) {
+            return points;
+        }
+
+        float halfWidth = lineWidth * 0.5f;
+        float outerRadius = radius + halfWidth;
+        float innerRadius = radius - halfWidth;
+
+        if (innerRadius <= 0.0f) {
+            return points;
+        }
+
+        int segmentCount = std::max(
+            1,
+            static_cast<int>(
+                std::ceil(std::abs(angleRange) / MAX_SEGMENT_ANGLE)
+            )
+        );
+        points.reserve(segmentCount * 6);
+
+        auto getPoint = [&](float angle, float r) {
+            return glm::vec2(
+                center.x + r * std::cos(angle),
+                center.y - r * std::sin(angle)
+            );
+        };
+
+        for (int i = 0; i < segmentCount; ++i) {
+            float t0 = static_cast<float>(i) / segmentCount;
+            float t1 = static_cast<float>(i + 1) / segmentCount;
+
+            float angle0 = glm::mix(beginAngleRad, endAngleRad, t0);
+            float angle1 = glm::mix(beginAngleRad, endAngleRad, t1);
+
+            glm::vec2 A = getPoint(angle0, outerRadius);
+            glm::vec2 B = getPoint(angle1, outerRadius);
+            glm::vec2 C = getPoint(angle1, innerRadius);
+            glm::vec2 D = getPoint(angle0, innerRadius);
+
+            // Triangle 1
+            points.push_back(A);
+            points.push_back(D);
+            points.push_back(B);
+
+            // Triangle 2
+            points.push_back(B);
+            points.push_back(D);
+            points.push_back(C);
+        }
+        return points;
+    }
 }

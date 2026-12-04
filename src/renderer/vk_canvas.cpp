@@ -93,6 +93,19 @@ namespace zidian {
         drawLines(points.data(), points.size(), lineWidth, color);
     }
 
+    void VkCanvas::drawArc(
+        glm::vec2 center, 
+        float radius, 
+        float beginAngleRad, 
+        float endAngleRad,
+        float lineWidth,
+        const Color4f color) {
+        auto vertices = geometry.genArcPoints(center, radius, beginAngleRad, endAngleRad, lineWidth);
+        const uint32_t vertexCount = vertices.size();
+        std::vector<glm::vec4> colors(vertexCount, color);
+        drawTriangles(vertices.data(), colors.data(), vertexCount);
+    }
+
     void VkCanvas::drawSimpleRect(float left, float top, float width, float height, const Color4f color){
         Cmd cmd;
         cmd.type = CmdType::DrawSimpleRect;

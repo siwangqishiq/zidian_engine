@@ -36,10 +36,20 @@ namespace zidian{
         virtual void drawCircle(float cx, float cy, float radius, const Color4f color) = 0;
         virtual void drawLines(glm::vec2 *points, uint32_t pointCount, float lineWidth, const Color4f color) = 0;
         virtual void drawLine(glm::vec2 start, glm::vec2 end,float lineWidth, const Color4f color) = 0;
+
         //绘制二次贝塞尔曲线
         virtual void drawBezier2(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, float lineWidth, const Color4f color) = 0;
         //绘制三次贝塞尔曲线
         virtual void drawBezier3(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, glm::vec2 p3, float lineWidth, const Color4f color) = 0;
+
+        //绘制圆弧
+        virtual void drawArc(
+            glm::vec2 center, 
+            float radius, 
+            float beginAngleRad, 
+            float endAngleRad,
+            float lineWidth,
+            const Color4f color) = 0;
 
         // ======================== image =================================
 

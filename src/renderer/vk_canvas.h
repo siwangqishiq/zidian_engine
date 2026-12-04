@@ -20,6 +20,16 @@ namespace zidian {
         virtual void drawLine(glm::vec2 start, glm::vec2 end,float lineWidth, const Color4f color) override;
         virtual void drawBezier2(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, float lineWidth, const Color4f color) override;
         virtual void drawBezier3(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, glm::vec2 p3, float lineWidth, const Color4f color) override;
+
+        //绘制圆弧
+        virtual void drawArc(
+            glm::vec2 center, 
+            float radius, 
+            float beginAngleRad, 
+            float endAngleRad,
+            float lineWidth,
+            const Color4f color) override;
+
         
         virtual void drawImage(std::shared_ptr<Image> image, 
             Rect srcRect, 

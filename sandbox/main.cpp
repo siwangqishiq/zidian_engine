@@ -20,6 +20,7 @@ extern void TestDrawBezierCase();
 
 extern void TestSpriteTransformCase();
 extern void TestSpriteFlipCase();
+extern void TestDrawArcCase();
 
 extern void TestCanvasTransformTrianglesCase();
 extern void TestCanvasTransformSpriteCase();
@@ -54,7 +55,8 @@ int main() {
     // TestDrawBezierCase();
 
     // TestSpriteTransformCase();
-    TestSpriteFlipCase();
+    // TestSpriteFlipCase();
+    TestDrawArcCase();
 
     
     // TestSpriteDraw1();
