@@ -36,7 +36,7 @@ namespace zidian {
         ctx.renderQueue->addCmd(cmd);
     }
 
-    void VkCanvas::drawTriangle(glm::vec2 *vertices,glm::vec4 color){
+    void VkCanvas::drawTriangle(glm::vec2 *vertices,Color4f color){
         const uint32_t vertexCount = 3;
         glm::vec4 colors[vertexCount] = {color,color,color};
         drawTriangles(vertices, colors, vertexCount);
@@ -50,21 +50,21 @@ namespace zidian {
         return ctx.swapChainExtent.height;
     }
     
-    void VkCanvas::drawRect(float left, float top, float width, float height, const glm::vec4 color) {
+    void VkCanvas::drawRect(float left, float top, float width, float height, const Color4f color) {
         auto vertices = geometry.genRectVertices(left, top, width , height);
         const uint32_t vertexCount = vertices.size();
         glm::vec4 colors[] = {color,color,color,color,color,color};
         drawTriangles(vertices.data(), colors, vertexCount);
     }
 
-    void VkCanvas::drawCircle(float cx, float cy, float radius, const glm::vec4 color) {
+    void VkCanvas::drawCircle(float cx, float cy, float radius, const Color4f color) {
         auto vertices = geometry.genCircleVertices(cx, cy, radius);
         const uint32_t vertexCount = vertices.size();
         std::vector<glm::vec4> colors(vertexCount, color);
         drawTriangles(vertices.data(), colors.data(), vertexCount);
     }
 
-    void VkCanvas::drawLines(glm::vec2 *points, uint32_t pointsCount, float lineWidth, const glm::vec4 color) {
+    void VkCanvas::drawLines(glm::vec2 *points, uint32_t pointsCount, float lineWidth, const Color4f color) {
         if(points == nullptr || pointsCount <= 1){
             return;
         }
@@ -75,7 +75,7 @@ namespace zidian {
         drawTriangles(vertices.data(), colors.data(), vertexCount);
     }
 
-    void VkCanvas::drawLine(glm::vec2 start, glm::vec2 end,float lineWidth, const glm::vec4 color) {
+    void VkCanvas::drawLine(glm::vec2 start, glm::vec2 end,float lineWidth, const Color4f color) {
         const uint32_t pointCount = 2;
         std::vector<glm::vec2> points(pointCount);
         points[0] = start;
@@ -83,17 +83,17 @@ namespace zidian {
         return drawLines(points.data(), pointCount, lineWidth, color);
     }
 
-    void VkCanvas::drawBezier2(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, float lineWidth, const glm::vec4 color) {
+    void VkCanvas::drawBezier2(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, float lineWidth, const Color4f color) {
         auto points = geometry.genBezier2Vertices(p0,p1,p2);
         drawLines(points.data(), points.size(), lineWidth, color);
     }
     
-    void VkCanvas::drawBezier3(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, glm::vec2 p3, float lineWidth, const glm::vec4 color) {
+    void VkCanvas::drawBezier3(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, glm::vec2 p3, float lineWidth, const Color4f color) {
         auto points = geometry.genBezier3Vertices(p0,p1,p2,p3);
         drawLines(points.data(), points.size(), lineWidth, color);
     }
 
-    void VkCanvas::drawSimpleRect(float left, float top, float width, float height, const glm::vec4 color){
+    void VkCanvas::drawSimpleRect(float left, float top, float width, float height, const Color4f color){
         Cmd cmd;
         cmd.type = CmdType::DrawSimpleRect;
         DrawSimpleRectData data{.left = left, .top = top, .width = width , .height = height,.color = color};
@@ -103,7 +103,7 @@ namespace zidian {
         ctx.renderQueue->addCmd(cmd);
     }
     
-    void VkCanvas::drawSimpleTriangle(glm::vec2 p1, glm::vec2 p2, glm::vec2 p3, const glm::vec4 color){
+    void VkCanvas::drawSimpleTriangle(glm::vec2 p1, glm::vec2 p2, glm::vec2 p3, const Color4f color){
         Cmd cmd;
         cmd.type = CmdType::DrawSimpleTriangle;
         DrawSimpleTriangleData data{.p1 = p1, .p2 = p2, .p3 = p3,.color = color};
@@ -113,7 +113,7 @@ namespace zidian {
         ctx.renderQueue->addCmd(cmd);
     }
 
-    void VkCanvas::drawSimpleCircle(glm::vec2 center, float radius, const glm::vec4 color){
+    void VkCanvas::drawSimpleCircle(glm::vec2 center, float radius, const Color4f color){
         Cmd cmd;
         cmd.type = CmdType::DrawSimpleCircle;
         DrawSimpleCircleData data = {.center = center , .radius = radius , .color = color};
@@ -127,11 +127,11 @@ namespace zidian {
         drawImage(image, srcRect , dstRect, glm::vec4(1.0f , 1.0f , 1.0f , 1.0f), flipBits);
     }
 
-    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, uint8_t flipBits){
+    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const Color4f color, uint8_t flipBits){
        drawImage(image, srcRect , dstRect, color, glm::mat4(1.0f), flipBits);
     }
 
-    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, glm::vec2 rotateCenter, float rotateDegree, uint8_t flipBits) {
+    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const Color4f color, glm::vec2 rotateCenter, float rotateDegree, uint8_t flipBits) {
         glm::mat4 matrix(1.0f);
         if (rotateDegree != 0.0f){
             float radian = -glm::radians(rotateDegree);
@@ -143,7 +143,7 @@ namespace zidian {
         drawImage(image, srcRect , dstRect, color, matrix, flipBits);
     }
 
-    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const glm::vec4 color, const glm::mat4 &matrix
+    void VkCanvas::drawImage(std::shared_ptr<Image> image, Rect srcRect, Rect dstRect, const Color4f color, const glm::mat4 &matrix
             ,uint8_t flipBits) {
         Cmd cmd;
         cmd.type = CmdType::DrawSprite;

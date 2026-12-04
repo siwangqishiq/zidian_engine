@@ -2,6 +2,7 @@
 
 #include <string>
 #include "application.h"
+#include "common.h"
 #include "utils/log.h"
 #include "utils/random.h"
 #include "utils/format.h"

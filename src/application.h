@@ -5,8 +5,8 @@
 #include <memory>
 #include <vector>
 #include "vulkan/vulkan.h"
-#include "glm/glm.hpp"
 #include "widget/thread_pool.h"
+#include "common.h"
 
 class GLFWwindow;
 class GLFWmonitor;
@@ -18,7 +18,7 @@ namespace zidian{
         uint32_t windowHeight;
         bool vsync = true;
         bool isFullScreen = false;
-        glm::vec4 clearColor = {0.1f, 0.1f , 0.1f, 1.0f};
+        Color4f clearColor = {0.1f, 0.1f , 0.1f, 1.0f};
         
         bool isRecordLog = false;
         std::string logFilePath;

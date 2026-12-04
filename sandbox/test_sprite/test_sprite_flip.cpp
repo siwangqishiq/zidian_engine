@@ -32,6 +32,7 @@ public:
         canvas->rotate(angleDegree, c[0], c[1]);
         canvas->drawImage(image1, srcRect, dstRect, zidian::FLIP_VERTICAL_BIT | zidian::FLIP_HORIZONTAL_BIT);
         // angleDegree += 1.0f;
+        angleDegree += (zidian::PI / 180.0f);
         
         canvas->restore();
     }

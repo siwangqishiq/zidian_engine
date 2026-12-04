@@ -3,11 +3,9 @@
 #include <vector>
 #include "glm/glm.hpp"
 #include <array>
-
+#include "common.h"
 
 namespace zidian{
-    constexpr float PI = 3.14159265358979323846f;
-
     struct Rect{
         float left;
         float top;

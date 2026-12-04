@@ -9,17 +9,17 @@ namespace zidian {
     public:
         VkCanvas(Render &context);
 
-        virtual void drawTriangle(glm::vec2 *vertices,glm::vec4 color) override;
+        virtual void drawTriangle(glm::vec2 *vertices,Color4f color) override;
 
         virtual void drawTriangles(glm::vec2 *vertices,glm::vec4 *colors,const uint32_t vertexCount) override;
 
-        virtual void drawRect(float left, float top, float width, float height, const glm::vec4 color) override;
+        virtual void drawRect(float left, float top, float width, float height, const Color4f color) override;
 
-        virtual void drawCircle(float cx, float cy, float radius, const glm::vec4 color) override;
-        virtual void drawLines(glm::vec2 *points, uint32_t pointCount, float lineWidth, const glm::vec4 color) override;
-        virtual void drawLine(glm::vec2 start, glm::vec2 end,float lineWidth, const glm::vec4 color) override;
-        virtual void drawBezier2(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, float lineWidth, const glm::vec4 color) override;
-        virtual void drawBezier3(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, glm::vec2 p3, float lineWidth, const glm::vec4 color) override;
+        virtual void drawCircle(float cx, float cy, float radius, const Color4f color) override;
+        virtual void drawLines(glm::vec2 *points, uint32_t pointCount, float lineWidth, const Color4f color) override;
+        virtual void drawLine(glm::vec2 start, glm::vec2 end,float lineWidth, const Color4f color) override;
+        virtual void drawBezier2(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, float lineWidth, const Color4f color) override;
+        virtual void drawBezier3(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2, glm::vec2 p3, float lineWidth, const Color4f color) override;
         
         virtual void drawImage(std::shared_ptr<Image> image, 
             Rect srcRect, 
@@ -29,13 +29,13 @@ namespace zidian {
         virtual void drawImage(std::shared_ptr<Image> image, 
             Rect srcRect, 
             Rect dstRect, 
-            const glm::vec4 color,
+            const Color4f color,
             uint8_t flipBits = FLIP_NONE_BIT) override;
 
         virtual void drawImage(std::shared_ptr<Image> image, 
             Rect srcRect, 
             Rect dstRect, 
-            const glm::vec4 color, 
+            const Color4f color, 
             glm::vec2 rotateCenter, 
             float rotateDegree,
             uint8_t flipBits = FLIP_NONE_BIT) override;
@@ -43,13 +43,13 @@ namespace zidian {
         virtual void drawImage(std::shared_ptr<Image> image, 
             Rect srcRect, 
             Rect dstRect, 
-            const glm::vec4 color, 
+            const Color4f color, 
             const glm::mat4 &matrix, 
             uint8_t flipBits = FLIP_NONE_BIT) override;
 
-        virtual void drawSimpleRect(float left, float top, float width, float height, const glm::vec4 color) override;
-        virtual void drawSimpleTriangle(glm::vec2 p1, glm::vec2 p2, glm::vec2 p3, const glm::vec4 color) override;
-        virtual void drawSimpleCircle(glm::vec2 center, float radius, const glm::vec4 color) override;
+        virtual void drawSimpleRect(float left, float top, float width, float height, const Color4f color) override;
+        virtual void drawSimpleTriangle(glm::vec2 p1, glm::vec2 p2, glm::vec2 p3, const Color4f color) override;
+        virtual void drawSimpleCircle(glm::vec2 center, float radius, const Color4f color) override;
         
         virtual void drawCustomShader(CustomShaderPipelineId pid, float left, float top, float width, float height) override;
 
