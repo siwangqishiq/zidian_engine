@@ -7,8 +7,8 @@ public:
     }
     
     virtual void onTick(float deltaTime) override{
-        // test1();
-        // test2();
+        test1();
+        test2();
         testLoadingProgress(deltaTime);
     }
 

@@ -49,6 +49,13 @@ namespace zidian{
 
         std::vector<glm::vec2> genBezier3Vertices(glm::vec2 p0,glm::vec2 p1,glm::vec2 p2,glm::vec2 p3);
 
+        std::vector<glm::vec2> genFanVertices(
+            glm::vec2 center,
+            float radius,
+            float beginAngleRad,
+            float endAngleRad
+        );
+
         void flattenBezier3(
             const Bezier3& curve,
             float tolerance,
@@ -83,6 +90,8 @@ namespace zidian{
         float distanceToLine(glm::vec2 p,glm::vec2 a,glm::vec2 b) const;
         bool isFlatEnough(const Bezier3& curve,float tolerance) const;
         bool isFlatEnough(const Bezier2& curve,float tolerance) const;
+
+        int calculateArcSegments(float radius, float sweepAngle);
     };
 
 }

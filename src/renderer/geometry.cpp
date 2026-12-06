@@ -1,6 +1,10 @@
 #include "renderer/geometry.h"
+#include <algorithm>
 
 namespace zidian {
+    constexpr float MAX_ARC_ERROR = 0.25f;
+    constexpr int MAX_SEGMENTS = 512;
+
     float Rect::right() const{
         return left + width;
     }
@@ -406,5 +410,73 @@ namespace zidian {
             points.push_back(C);
         }
         return points;
+    }
+
+    int Geometry::calculateArcSegments(float radius, float sweepAngle) {
+        if (radius <= 0.0f || sweepAngle <= 0.0f) {
+            return 0;
+        }
+
+        float maxAngle = 2.0f * std::acos(
+            std::clamp(
+                1.0f - MAX_ARC_ERROR / radius,
+                -1.0f,
+                1.0f
+            )
+        );
+
+        if (maxAngle <= 0.0f) {
+            return 1;
+        }
+
+        return std::clamp(
+            static_cast<int>(std::ceil(sweepAngle / maxAngle)),
+            1,
+            MAX_SEGMENTS
+        );
+    }
+
+    std::vector<glm::vec2> Geometry::genFanVertices(
+        glm::vec2 center,
+        float radius,
+        float beginAngleRad,
+        float endAngleRad
+    ){
+        std::vector<glm::vec2> vertices;
+
+        if (radius <= 0.0f || beginAngleRad == endAngleRad) {
+            return vertices;
+        }
+
+        float sweepAngle = std::abs(endAngleRad - beginAngleRad);
+        int segments = calculateArcSegments(radius, sweepAngle);
+
+        if (segments <= 0) {
+            return vertices;
+        }
+
+        float angleStep = (endAngleRad - beginAngleRad) / segments;
+
+        vertices.reserve(segments * 3);
+
+        for (int i = 0; i < segments; ++i) {
+            float angle0 = beginAngleRad + angleStep * i;
+            float angle1 = beginAngleRad + angleStep * (i + 1);
+
+            glm::vec2 p0(
+                center.x + radius * std::cos(angle0),
+                center.y - radius * std::sin(angle0)
+            );
+
+            glm::vec2 p1(
+                center.x + radius * std::cos(angle1),
+                center.y - radius * std::sin(angle1)
+            );
+
+            vertices.push_back(center);
+            vertices.push_back(p0);
+            vertices.push_back(p1);
+        }//end for i
+        return vertices;
     }
 }

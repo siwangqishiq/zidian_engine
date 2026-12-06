@@ -30,6 +30,14 @@ namespace zidian {
             float lineWidth,
             const Color4f color) override;
 
+        //绘制扇形
+        virtual void drawFan(
+            glm::vec2 center, 
+            float radius, 
+            float beginAngleRad, 
+            float endAngleRad,
+            const Color4f color) override;
+
         
         virtual void drawImage(std::shared_ptr<Image> image, 
             Rect srcRect, 
